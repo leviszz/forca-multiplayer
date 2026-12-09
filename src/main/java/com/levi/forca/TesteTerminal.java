@@ -1,0 +1,36 @@
+package com.levi.forca;
+import java.util.Scanner;
+
+public class TesteTerminal {
+    public static void main(String[] args) {
+        JogoForca jogo = new JogoForca("cachorro chupetao");
+        Scanner userInput = new Scanner(System.in);
+        
+        while (!jogo.perdeu() && !jogo.ganhou()) {
+            System.out.println("Palavra: " + jogo.getLinhas());
+            System.out.println("Erros: " + jogo.getErros());
+            System.out.print("Digite uma letra: ");
+            
+            
+            String tentativa = userInput.nextLine();
+            if (tentativa.length() == 1) {
+                char letra = tentativa.charAt(0);
+                boolean acertou = jogo.tentarLetra(letra);
+                if (acertou) {
+                    System.out.println("Acertou!");
+                } else {
+                    System.out.println("Nao tem a letra " + letra);
+                }
+            } else {
+                System.out.println("Digite apenas uma letra!");
+            }
+        }
+        if (jogo.ganhou()) {
+            System.out.println("Parabens! Voce ganhou!");
+        } else {
+            System.out.println("Enforcado! A palavra era: " + jogo.getPalavra());
+        }
+
+        userInput.close();
+    }
+}
