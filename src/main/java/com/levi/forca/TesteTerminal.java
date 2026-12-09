@@ -31,6 +31,14 @@ public class TesteTerminal {
             System.out.println("Enforcado! A palavra era: " + jogo.getPalavra());
         }
 
+        Sala sala = new Sala();
+        sala.adicionarJogador("Levi");
+        sala.adicionarJogador("João");
+
+        for (Jogador j : sala.getJogadores()) {
+            System.out.println("Jogador: " + j.getNome() + ", Pontos: " + j.getPontos());
+        }
+
         userInput.close();
     }
 }
