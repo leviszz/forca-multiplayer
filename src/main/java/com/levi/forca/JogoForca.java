@@ -1,12 +1,16 @@
 package com.levi.forca;
 
+import java.util.HashSet;
+import java.util.Set;
 
 
 public class JogoForca {
     private String palavra;
     private char[] linhas;
-    
     private int erros;
+    private Set<Character> letrasTentadas = new HashSet<>();
+
+
     private static final int MAX_ERROS = 6;
 
     public JogoForca(String palavra) {
@@ -39,6 +43,10 @@ public class JogoForca {
 
     public boolean tentarLetra (char letra){
         letra = Character.toLowerCase(letra);
+        if (letrasTentadas.contains(letra)) {
+            throw new IllegalArgumentException("A letra '" + letra + "' já foi tentada.");
+        }
+        letrasTentadas.add(letra);
         boolean acertou = false;
         for (int i = 0; i < palavra.length(); i++) {
             if (palavra.charAt(i) == letra) {

@@ -27,6 +27,7 @@ public class TesteTerminal {
             } else {
                 System.out.println("Digite apenas uma letra!");
             }
+            
         }
         if (jogo.ganhou()) {
             System.out.println("Parabens! Voce ganhou!");
@@ -49,6 +50,20 @@ public class TesteTerminal {
         sala.escolherPalavra("Teste", "banana");
         System.out.println("Vez de: " + sala.getVezDe().getNome());
         System.out.println("Fase: " + sala.getFase());
+
+        System.out.println(sala.getLinhas());
+
+        sala.chutarLetra("Levi", 'a');
+        System.out.println(sala.getLinhas());
+        System.out.println("Vez de: " + sala.getVezDe().getNome());
+        sala.chutarLetra("Levi", 'z');
+        System.out.println("Vez de: " + sala.getVezDe().getNome());
+
+        try {
+            sala.chutarLetra("Levi 2", 'a');
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
         
 
         System.out.println("Dono: " + sala.getDono().getNome()); 
