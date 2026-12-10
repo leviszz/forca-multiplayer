@@ -3,10 +3,13 @@ import java.util.Scanner;
 
 public class TesteTerminal {
     public static void main(String[] args) {
+        
         JogoForca jogo = new JogoForca("cachorro chupetao");
         Scanner userInput = new Scanner(System.in);
         
         while (!jogo.perdeu() && !jogo.ganhou()) {
+            
+            
             System.out.println("Palavra: " + jogo.getLinhas());
             System.out.println("Erros: " + jogo.getErros());
             System.out.print("Digite uma letra: ");
@@ -32,10 +35,20 @@ public class TesteTerminal {
         }
 
         Sala sala = new Sala();
+       
         sala.adicionarJogador("Teste");
         sala.adicionarJogador("Levi");
         sala.adicionarJogador("Levi");
         sala.adicionarJogador("Levi");
+
+        System.out.println("Fase: " + sala.getFase());
+        sala.iniciarJogo("Teste");
+        System.out.println("Escolhedor: " + sala.getEscolhedor().getNome());
+        System.out.println("Fase: " + sala.getFase());
+
+        sala.escolherPalavra("Teste", "banana");
+        System.out.println("Fase: " + sala.getFase());
+        
 
         System.out.println("Dono: " + sala.getDono().getNome()); 
         for (Jogador j : sala.getJogadores()) {

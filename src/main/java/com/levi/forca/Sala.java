@@ -8,10 +8,28 @@ public class Sala {
     private static final int MIN_JOGADORES = 2;
     private List<Jogador> jogadores = new ArrayList<>();
     private Jogador dono;
+    private FaseSala fase = FaseSala.AGUARDANDO_JOGADORES;
+    private int rodadaAtual;
+    private Jogador escolhedor;
+    private JogoForca jogo;
+
+    public void escolherPalavra(String nome, String palavra) {
+        if (fase != FaseSala.ESCOLHENDO_PALAVRA) {
+            throw new IllegalStateException("Não é possível escolher a palavra nesta fase.");
+        }
+        if (!nome.equals(escolhedor.getNome())) {
+            throw new IllegalArgumentException("Apenas o escolhedor pode escolher a palavra.");
+        }
+        jogo = new JogoForca(palavra);
+        fase = FaseSala.JOGO_EM_ANDAMENTO;
+    }
 
     public void adicionarJogador(String nome) {
         if (jogadores.size() >= MAX_JOGADORES) {
-            throw new IllegalStateException("Sala cheia! Não é possível adicionar mais jogadores.");
+            throw new IllegalStateException("Sala cheia! Não é possível adicionar mais jogadores.");    
+        }
+        if (fase != FaseSala.AGUARDANDO_JOGADORES) {
+            throw new IllegalStateException("Não é possível adicionar jogadores após o início do jogo.");
         }
 
         String nomeFinal = nome;
@@ -32,8 +50,17 @@ public class Sala {
     public Jogador getDono(){
         return dono;
     }
+    
+    public FaseSala getFase() {
+        return fase;
+    }
+
     public List<Jogador> getJogadores() {
         return jogadores;
+    }
+
+    public Jogador getEscolhedor() {
+        return escolhedor;
     }
 
     private boolean nomeExiste(String nome) {
@@ -46,12 +73,19 @@ public class Sala {
     }
 
     public void iniciarJogo(String nome) {
+        if (fase != FaseSala.AGUARDANDO_JOGADORES) {
+            throw new IllegalStateException("O jogo já foi iniciado.");
+        }
         if (jogadores.size() < MIN_JOGADORES) {
             throw new IllegalStateException("É necessário pelo menos " + MIN_JOGADORES + " jogadores para iniciar o jogo.");
         }
         if (!nome.equals(dono.getNome())) {
             throw new IllegalArgumentException("Apenas o dono da sala pode iniciar o jogo.");
         } 
+
+        fase = FaseSala.ESCOLHENDO_PALAVRA;
+        rodadaAtual = 1;
+        escolhedor = jogadores.get(0);
     }
 
     
