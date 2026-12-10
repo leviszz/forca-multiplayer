@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Sala {
     private static final int MAX_JOGADORES = 6;
+    private static final int MIN_JOGADORES = 2;
     private List<Jogador> jogadores = new ArrayList<>();
     private Jogador dono;
 
@@ -42,6 +43,15 @@ public class Sala {
             }
         }
         return false;
+    }
+
+    public void iniciarJogo(String nome) {
+        if (jogadores.size() < MIN_JOGADORES) {
+            throw new IllegalStateException("É necessário pelo menos " + MIN_JOGADORES + " jogadores para iniciar o jogo.");
+        }
+        if (!nome.equals(dono.getNome())) {
+            throw new IllegalArgumentException("Apenas o dono da sala pode iniciar o jogo.");
+        } 
     }
 
     

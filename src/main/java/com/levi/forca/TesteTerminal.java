@@ -45,6 +45,12 @@ public class TesteTerminal {
         for (Jogador j : sala.getJogadores()) {
             System.out.println("Jogador: " + j.getNome() + ", Pontos: " + j.getPontos());
         }
+
+        try {
+            sala.iniciarJogo("Levi");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
         
         userInput.close();
     }
