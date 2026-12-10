@@ -64,6 +64,16 @@ public class TesteTerminal {
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.out.println("Erro: " + e.getMessage());
         }
+
+        sala.chutarLetra("Levi 2", 'b');
+        sala.chutarLetra("Levi 2", 'n');
+        System.out.println(sala.getLinhas());
+        System.out.println("Fase: " + sala.getFase());
+
+        sala.proximaRodada("Teste");
+        System.out.println("Rodada: " + sala.getRodadaAtual());
+        System.out.println("Escolhedor: " + sala.getEscolhedor().getNome());
+        System.out.println("Fase: " + sala.getFase());
         
 
         System.out.println("Dono: " + sala.getDono().getNome()); 

@@ -55,6 +55,27 @@ public class Sala {
         return acertou;
     }
 
+    public void proximaRodada (String nome) {
+        if (fase != FaseSala.FIM_RODADA) {
+            throw new IllegalStateException("Não é possível iniciar a próxima rodada nesta fase.");
+        }
+        if (!nome.equals(dono.getNome())) {
+            throw new IllegalArgumentException("Apenas o dono da sala pode iniciar a próxima rodada.");
+        }
+        rodadaAtual++;
+        jogo = null;
+        vezDe= null;
+
+        if (rodadaAtual > jogadores.size()) {
+            fase = FaseSala.JOGO_FINALIZADO;
+            escolhedor = null;
+        } else {
+            escolhedor = jogadores.get(rodadaAtual - 1);
+            fase = FaseSala.ESCOLHENDO_PALAVRA;
+        }
+
+    }
+
     private void passarVez() {
         int posicaoAtual = jogadores.indexOf(vezDe);
         do {
@@ -109,6 +130,10 @@ public class Sala {
 
     public String getLinhas(){
         return jogo.getLinhas();
+    }
+
+    public int getRodadaAtual() {
+        return rodadaAtual;
     }
 
     private boolean nomeExiste(String nome) {
