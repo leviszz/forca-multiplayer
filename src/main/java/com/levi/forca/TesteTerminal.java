@@ -74,16 +74,15 @@ public class TesteTerminal {
         System.out.println("Rodada: " + sala.getRodadaAtual());
         System.out.println("Escolhedor: " + sala.getEscolhedor().getNome());
         System.out.println("Fase: " + sala.getFase());
+
+        System.out.println("--- RANKING ---");
+        int posicao = 1;
+        for (Jogador j : sala.getRanking()) {
+            System.out.println(posicao + "º " + j.getNome() + " - " + j.getPontos() + " pontos");
+            posicao++;
+        }
         
 
-        System.out.println("Dono: " + sala.getDono().getNome()); 
-        for (Jogador j : sala.getJogadores()) {
-            System.out.println(j.getNome());
-        }
-
-        for (Jogador j : sala.getJogadores()) {
-            System.out.println("Jogador: " + j.getNome() + ", Pontos: " + j.getPontos());
-        }
 
         try {
             sala.iniciarJogo("Levi");

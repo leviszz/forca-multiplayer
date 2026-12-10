@@ -1,5 +1,5 @@
 package com.levi.forca;
-
+import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -134,6 +134,12 @@ public class Sala {
 
     public int getRodadaAtual() {
         return rodadaAtual;
+    }
+
+    public List<Jogador> getRanking() {
+        List<Jogador> ranking = new ArrayList<>(jogadores);
+        ranking.sort(Comparator.comparingInt(Jogador::getPontos).reversed());
+        return ranking;
     }
 
     private boolean nomeExiste(String nome) {
