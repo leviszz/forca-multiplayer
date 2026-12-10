@@ -32,10 +32,12 @@ public class TesteTerminal {
         }
 
         Sala sala = new Sala();
+        sala.adicionarJogador("Teste");
         sala.adicionarJogador("Levi");
         sala.adicionarJogador("Levi");
         sala.adicionarJogador("Levi");
-        sala.adicionarJogador("Levi");
+
+        System.out.println("Dono: " + sala.getDono().getNome()); 
         for (Jogador j : sala.getJogadores()) {
             System.out.println(j.getNome());
         }
@@ -43,7 +45,7 @@ public class TesteTerminal {
         for (Jogador j : sala.getJogadores()) {
             System.out.println("Jogador: " + j.getNome() + ", Pontos: " + j.getPontos());
         }
-
+        
         userInput.close();
     }
 }

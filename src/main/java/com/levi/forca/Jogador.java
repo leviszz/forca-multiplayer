@@ -9,6 +9,8 @@ public class Jogador {
         this.pontos = 0;
     }
 
+
+
     public String getNome() {
         return nome;
     }

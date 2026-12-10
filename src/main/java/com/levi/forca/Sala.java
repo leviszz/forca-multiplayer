@@ -6,6 +6,7 @@ import java.util.List;
 public class Sala {
     private static final int MAX_JOGADORES = 6;
     private List<Jogador> jogadores = new ArrayList<>();
+    private Jogador dono;
 
     public void adicionarJogador(String nome) {
         if (jogadores.size() >= MAX_JOGADORES) {
@@ -19,9 +20,17 @@ public class Sala {
             numero++;
         }
 
-        jogadores.add(new Jogador(nomeFinal));
+        Jogador novo = new Jogador (nomeFinal);
+        jogadores.add(novo);
+        if (dono == null) {
+            dono = novo;
+        }
+
     }
 
+    public Jogador getDono(){
+        return dono;
+    }
     public List<Jogador> getJogadores() {
         return jogadores;
     }
@@ -34,4 +43,6 @@ public class Sala {
         }
         return false;
     }
+
+    
 }
