@@ -47,6 +47,7 @@ public class TesteTerminal {
         System.out.println("Fase: " + sala.getFase());
 
         sala.escolherPalavra("Teste", "banana");
+        System.out.println("Vez de: " + sala.getVezDe().getNome());
         System.out.println("Fase: " + sala.getFase());
         
 

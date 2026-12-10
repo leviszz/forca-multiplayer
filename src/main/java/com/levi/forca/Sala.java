@@ -12,6 +12,7 @@ public class Sala {
     private int rodadaAtual;
     private Jogador escolhedor;
     private JogoForca jogo;
+    private Jogador vezDe;
 
     public void escolherPalavra(String nome, String palavra) {
         if (fase != FaseSala.ESCOLHENDO_PALAVRA) {
@@ -22,6 +23,17 @@ public class Sala {
         }
         jogo = new JogoForca(palavra);
         fase = FaseSala.JOGO_EM_ANDAMENTO;
+        vezDe = escolhedor;
+        passarVez();
+    }
+
+    private void passarVez() {
+        int posicaoAtual = jogadores.indexOf(vezDe);
+        do {
+            posicaoAtual = (posicaoAtual + 1) % jogadores.size();
+        } while (jogadores.get(posicaoAtual).equals(escolhedor));
+        vezDe = jogadores.get(posicaoAtual);
+        
     }
 
     public void adicionarJogador(String nome) {
@@ -61,6 +73,10 @@ public class Sala {
 
     public Jogador getEscolhedor() {
         return escolhedor;
+    }
+
+    public Jogador getVezDe() {
+        return vezDe;
     }
 
     private boolean nomeExiste(String nome) {
