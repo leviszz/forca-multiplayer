@@ -6,6 +6,9 @@ import java.util.List;
 public class Sala {
     private static final int MAX_JOGADORES = 6;
     private static final int MIN_JOGADORES = 2;
+    private static final int PONTOS_POR_LETRA = 10;
+    private static final int PONTOS_POR_VITORIA = 30;
+    private static final int BONUS_ESCOLHEDOR = 50;
     private List<Jogador> jogadores = new ArrayList<>();
     private Jogador dono;
     private FaseSala fase = FaseSala.AGUARDANDO_JOGADORES;
@@ -25,6 +28,31 @@ public class Sala {
         fase = FaseSala.JOGO_EM_ANDAMENTO;
         vezDe = escolhedor;
         passarVez();
+    }
+
+    public boolean chutarLetra(String nome, char letra) {
+        if (fase != FaseSala.JOGO_EM_ANDAMENTO) {
+            throw new IllegalStateException("Não é possível chutar letras nesta fase.");
+        }
+        if (!nome.equals(vezDe.getNome())) {
+            throw new IllegalArgumentException("Não é a vez do jogador " + nome + ".");
+        }
+        boolean acertou = jogo.tentarLetra(letra);
+
+        if (acertou) {
+            vezDe.adicionarPonto(PONTOS_POR_LETRA);
+        }
+
+        if (jogo.ganhou()) {
+            vezDe.adicionarPonto(PONTOS_POR_VITORIA);
+            fase = FaseSala.FIM_RODADA;
+        } else if (jogo.perdeu()) {
+            escolhedor.adicionarPonto(BONUS_ESCOLHEDOR);
+            fase = FaseSala.FIM_RODADA;
+        } else if (!acertou) {
+            passarVez();
+        }
+        return acertou;
     }
 
     private void passarVez() {
@@ -77,6 +105,10 @@ public class Sala {
 
     public Jogador getVezDe() {
         return vezDe;
+    }
+
+    public String getLinhas(){
+        return jogo.getLinhas();
     }
 
     private boolean nomeExiste(String nome) {
