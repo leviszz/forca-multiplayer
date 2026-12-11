@@ -9,6 +9,7 @@ public class Sala {
     private static final int PONTOS_POR_LETRA = 10;
     private static final int PONTOS_POR_VITORIA = 30;
     private static final int BONUS_ESCOLHEDOR = 50;
+    private static final int BONUS_CHUTE_PALAVRA = 20;
     private List<Jogador> jogadores = new ArrayList<>();
     private Jogador dono;
     private FaseSala fase = FaseSala.AGUARDANDO_JOGADORES;
@@ -52,6 +53,29 @@ public class Sala {
         } else if (!acertou) {
             passarVez();
         }
+        return acertou;
+    }
+
+    public boolean chutarPalavra(String nome, String chute) {
+        if (fase != FaseSala.JOGO_EM_ANDAMENTO) {
+            throw new IllegalStateException("Não é possível chutar a palavra nesta fase.");
+        }
+        if (!nome.equals(vezDe.getNome())) {
+            throw new IllegalArgumentException("Não é a vez do jogador " + nome + ".");
+        }
+
+        boolean acertou = jogo.chutarPalavra(chute);
+
+        if (acertou) {
+            vezDe.adicionarPonto(BONUS_CHUTE_PALAVRA);
+            fase = FaseSala.FIM_RODADA;
+        } else if (jogo.perdeu()) {
+            escolhedor.adicionarPonto(BONUS_ESCOLHEDOR);
+            fase = FaseSala.FIM_RODADA;
+        } else {
+            passarVez();
+        }
+
         return acertou;
     }
 
@@ -130,6 +154,14 @@ public class Sala {
 
     public String getLinhas(){
         return jogo.getLinhas();
+    }
+
+    public String getPalavra() {
+        return jogo.getPalavra();
+    }
+
+    public int getErros() {
+        return jogo.getErros();
     }
 
     public int getRodadaAtual() {

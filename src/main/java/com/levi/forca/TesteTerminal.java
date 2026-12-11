@@ -75,6 +75,16 @@ public class TesteTerminal {
         System.out.println("Escolhedor: " + sala.getEscolhedor().getNome());
         System.out.println("Fase: " + sala.getFase());
 
+        sala.escolherPalavra("Levi", "uva");
+        System.out.println("Vez de: " + sala.getVezDe().getNome());
+
+        sala.chutarPalavra("Levi 2", "pera");
+        System.out.println("Levi 2 errou. Vez de: " + sala.getVezDe().getNome());
+
+        sala.chutarPalavra("Levi 3", "uva");
+        System.out.println(sala.getLinhas());
+        System.out.println("Fase: " + sala.getFase());
+
         System.out.println("--- RANKING ---");
         int posicao = 1;
         for (Jogador j : sala.getRanking()) {

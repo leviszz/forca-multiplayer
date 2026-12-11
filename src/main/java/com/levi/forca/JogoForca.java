@@ -61,6 +61,15 @@ public class JogoForca {
         return acertou;
     }
 
+    public boolean chutarPalavra(String chute){
+        if (chute.toLowerCase().equals(palavra)){
+            linhas = palavra.toCharArray();
+            return true;
+        }
+        erros++;
+        return false;
+    }
+
     public int getErros() {
         return erros;
     }
