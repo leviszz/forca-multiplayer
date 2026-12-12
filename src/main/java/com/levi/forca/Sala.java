@@ -109,12 +109,16 @@ public class Sala {
         
     }
 
-    public void adicionarJogador(String nome) {
+    public void adicionarJogador(String id, String nome) {
         if (jogadores.size() >= MAX_JOGADORES) {
             throw new IllegalStateException("Sala cheia! Não é possível adicionar mais jogadores.");    
         }
         if (fase != FaseSala.AGUARDANDO_JOGADORES) {
             throw new IllegalStateException("Não é possível adicionar jogadores após o início do jogo.");
+        }
+
+        if (jogadorExiste(id)) {
+            throw new IllegalArgumentException("O jogador com id " + id + " já está na sala.");
         }
 
         String nomeFinal = nome;
@@ -124,13 +128,17 @@ public class Sala {
             numero++;
         }
 
-        Jogador novo = new Jogador (nomeFinal);
+        
+
+        Jogador novo = new Jogador (id, nomeFinal);
         jogadores.add(novo);
         if (dono == null) {
             dono = novo;
         }
 
     }
+
+    
 
     public Jogador getDono(){
         return dono;
@@ -197,6 +205,15 @@ public class Sala {
         fase = FaseSala.ESCOLHENDO_PALAVRA;
         rodadaAtual = 1;
         escolhedor = jogadores.get(0);
+    }
+
+    private boolean jogadorExiste(String id) {
+        for (Jogador jogador : jogadores) {
+            if (jogador.getId().equals(id)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     
