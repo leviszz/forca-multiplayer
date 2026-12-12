@@ -14,6 +14,7 @@
     <input id="codigo" placeholder="Código da sala">
     <input id="nome" placeholder="Seu nome">
     <button onclick="entrar()">Entrar</button>
+    <p id="erro" style="color: red;"></p>
 
     <h2>Sala <span id="titulo"></span></h2>
     <p>Fase: <span id="fase">-</span></p>
@@ -22,6 +23,7 @@
 
     <script>
         let cliente;
+        const meuId = crypto.randomUUID();
 
         async function criarSala() {
             const resposta = await fetch("/api/salas", { method: "POST" });
@@ -36,13 +38,17 @@
 
             cliente = new StompJs.Client({ brokerURL: "ws://" + location.host + "/ws" });
 
-            cliente.onConnect = () => {
+                        cliente.onConnect = () => {
                 cliente.subscribe("/topic/salas/" + codigo, (msg) => {
+                    document.getElementById("erro").textContent = "";
                     mostrarSala(JSON.parse(msg.body));
+                });
+                cliente.subscribe("/topic/erros/" + meuId, (msg) => {
+                    document.getElementById("erro").textContent = msg.body;
                 });
                 cliente.publish({
                     destination: "/app/salas/" + codigo + "/entrar",
-                    body: JSON.stringify({ nome: nome })
+                    body: JSON.stringify({ id: meuId, nome: nome })
                 });
             };
 

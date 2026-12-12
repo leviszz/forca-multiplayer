@@ -1,4 +1,4 @@
 package com.levi.forca;
 
-public record EntrarRequest(String nome) {
+public record EntrarRequest(String id, String nome) {
 }
