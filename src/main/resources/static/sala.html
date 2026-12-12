@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sala - Forca</title>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+</head>
+<body>
+    <h1>Forca Multiplayer</h1>
+
+    <button onclick="criarSala()">Criar sala</button>
+    <p id="codigoCriado"></p>
+
+    <input id="codigo" placeholder="Código da sala">
+    <input id="nome" placeholder="Seu nome">
+    <button onclick="entrar()">Entrar</button>
+
+    <h2>Sala <span id="titulo"></span></h2>
+    <p>Fase: <span id="fase">-</span></p>
+    <p>Dono: <span id="dono">-</span></p>
+    <ul id="jogadores"></ul>
+
+    <script>
+        let cliente;
+
+        async function criarSala() {
+            const resposta = await fetch("/api/salas", { method: "POST" });
+            const codigo = await resposta.text();
+            document.getElementById("codigoCriado").textContent = "Sala criada: " + codigo;
+            document.getElementById("codigo").value = codigo;
+        }
+
+        function entrar() {
+            const codigo = document.getElementById("codigo").value.toUpperCase();
+            const nome = document.getElementById("nome").value;
+
+            cliente = new StompJs.Client({ brokerURL: "ws://" + location.host + "/ws" });
+
+            cliente.onConnect = () => {
+                cliente.subscribe("/topic/salas/" + codigo, (msg) => {
+                    mostrarSala(JSON.parse(msg.body));
+                });
+                cliente.publish({
+                    destination: "/app/salas/" + codigo + "/entrar",
+                    body: JSON.stringify({ nome: nome })
+                });
+            };
+
+            cliente.activate();
+        }
+
+        function mostrarSala(sala) {
+            document.getElementById("titulo").textContent = sala.codigo;
+            document.getElementById("fase").textContent = sala.fase;
+            document.getElementById("dono").textContent = sala.dono;
+            const lista = document.getElementById("jogadores");
+            lista.innerHTML = "";
+            for (const nome of sala.jogadores) {
+                const li = document.createElement("li");
+                li.textContent = nome;
+                lista.appendChild(li);
+            }
+        }
+    </script>
+</body>
+</html>
