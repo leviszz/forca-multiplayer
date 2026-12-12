@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste WebSocket</title>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+</head>
+<body>
+    <h1>Teste WebSocket</h1>
+    <input id="codigo" placeholder="Código da sala" value="TESTE" />
+    <button onclick="conectar()">Conectar</button>
+    <p id="status">Desconectado</p>
+
+    <input id="mensagem" placeholder="Mensagem" />
+    <button onclick="enviar()">Enviar</button>
+    <ul id="mensagens"></ul>
+
+    <script>
+        let cliente;
+        function conectar() {
+            const codigo = document.getElementById("codigo").value;
+            cliente = new StompJs.Client({ brokerURL: "ws://" + location.host + "/ws" });
+
+            cliente.onConnect = () => {
+                document.getElementById("status").textContent = "Conectado na sala " + codigo;
+                cliente.subscribe("/topic/salas/" + codigo, (msg) => {
+                    const li = document.createElement("li");
+                    li.textContent = msg.body;
+                    document.getElementById("mensagens").appendChild(li);
+                });
+            };
+
+            cliente.activate();
+        }
+
+        function enviar() {
+            const codigo = document.getElementById("codigo").value;
+            const texto = document.getElementById("mensagem").value;
+            cliente.publish({ destination: "/app/salas/" + codigo + "/eco", body: texto });
+        }
+
+        
+    </script>
+</body>
+</html>
