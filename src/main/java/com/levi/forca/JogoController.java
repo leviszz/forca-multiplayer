@@ -21,7 +21,7 @@ public class JogoController {
             Sala sala = salaService.buscarSala(codigo);
             SalaDTO estado;
             synchronized (sala) {
-                sala.adicionarJogador(pedido.nome());
+                sala.adicionarJogador(pedido.id(), pedido.nome());
                 estado = SalaDTO.de(codigo.toUpperCase(), sala);
             }
             mensageiro.convertAndSend("/topic/salas/" + codigo.toUpperCase(), estado);

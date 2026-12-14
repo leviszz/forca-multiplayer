@@ -18,11 +18,11 @@ public class Sala {
     private JogoForca jogo;
     private Jogador vezDe;
 
-    public void escolherPalavra(String nome, String palavra) {
+    public void escolherPalavra(String id, String palavra) {
         if (fase != FaseSala.ESCOLHENDO_PALAVRA) {
             throw new IllegalStateException("Não é possível escolher a palavra nesta fase.");
         }
-        if (!nome.equals(escolhedor.getNome())) {
+        if (!id.equals(escolhedor.getId())) {
             throw new IllegalArgumentException("Apenas o escolhedor pode escolher a palavra.");
         }
         jogo = new JogoForca(palavra);
@@ -31,12 +31,12 @@ public class Sala {
         passarVez();
     }
 
-    public boolean chutarLetra(String nome, char letra) {
+    public boolean chutarLetra(String id, char letra) {
         if (fase != FaseSala.JOGO_EM_ANDAMENTO) {
             throw new IllegalStateException("Não é possível chutar letras nesta fase.");
         }
-        if (!nome.equals(vezDe.getNome())) {
-            throw new IllegalArgumentException("Não é a vez do jogador " + nome + ".");
+        if (!id.equals(vezDe.getId())) {
+            throw new IllegalArgumentException("Não é a sua vez");
         }
         boolean acertou = jogo.tentarLetra(letra);
 
@@ -56,12 +56,12 @@ public class Sala {
         return acertou;
     }
 
-    public boolean chutarPalavra(String nome, String chute) {
+    public boolean chutarPalavra(String id, String chute) {
         if (fase != FaseSala.JOGO_EM_ANDAMENTO) {
             throw new IllegalStateException("Não é possível chutar a palavra nesta fase.");
         }
-        if (!nome.equals(vezDe.getNome())) {
-            throw new IllegalArgumentException("Não é a vez do jogador " + nome + ".");
+        if (!id.equals(vezDe.getId())) {
+            throw new IllegalArgumentException("Não é a sua vez");
         }
 
         boolean acertou = jogo.chutarPalavra(chute);
@@ -79,11 +79,11 @@ public class Sala {
         return acertou;
     }
 
-    public void proximaRodada (String nome) {
+    public void proximaRodada (String id) {
         if (fase != FaseSala.FIM_RODADA) {
             throw new IllegalStateException("Não é possível iniciar a próxima rodada nesta fase.");
         }
-        if (!nome.equals(dono.getNome())) {
+        if (!id.equals(dono.getId())) {
             throw new IllegalArgumentException("Apenas o dono da sala pode iniciar a próxima rodada.");
         }
         rodadaAtual++;
@@ -118,7 +118,7 @@ public class Sala {
         }
 
         if (jogadorExiste(id)) {
-            throw new IllegalArgumentException("O jogador com id " + id + " já está na sala.");
+            throw new IllegalArgumentException("Você já está na sala.");
         }
 
         String nomeFinal = nome;
@@ -191,14 +191,14 @@ public class Sala {
         return false;
     }
 
-    public void iniciarJogo(String nome) {
+    public void iniciarJogo(String id) {
         if (fase != FaseSala.AGUARDANDO_JOGADORES) {
             throw new IllegalStateException("O jogo já foi iniciado.");
         }
         if (jogadores.size() < MIN_JOGADORES) {
             throw new IllegalStateException("É necessário pelo menos " + MIN_JOGADORES + " jogadores para iniciar o jogo.");
         }
-        if (!nome.equals(dono.getNome())) {
+        if (!id.equals(dono.getId())) {
             throw new IllegalArgumentException("Apenas o dono da sala pode iniciar o jogo.");
         } 
 

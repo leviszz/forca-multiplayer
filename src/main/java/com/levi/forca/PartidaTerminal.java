@@ -12,33 +12,35 @@ public class PartidaTerminal {
         int quantidade = Integer.parseInt(entrada.nextLine());
         for (int i = 1; i <= quantidade; i++) {
             System.out.print("Nome do jogador " + i + ": ");
-            sala.adicionarJogador(entrada.nextLine());
+            String nome = entrada.nextLine();
+            sala.adicionarJogador("jogador" + i, nome);
+
         }
 
         // 2. O dono inicia a partida
-        String dono = sala.getDono().getNome();
+        String dono = sala.getDono().getId();
         sala.iniciarJogo(dono);
 
         // 3. Uma volta deste while = uma rodada
         while (sala.getFase() != FaseSala.JOGO_FINALIZADO) {
-            String escolhedor = sala.getEscolhedor().getNome();
+            Jogador escolhedor = sala.getEscolhedor();
             System.out.println();
             System.out.println("=== RODADA " + sala.getRodadaAtual() + " ===");
 
             String palavra = "";
             while (palavra.isBlank()) {
-                System.out.print(escolhedor + ", digite a palavra secreta: ");
+                System.out.print(escolhedor.getNome() + ", digite a palavra secreta: ");
                 palavra = entrada.nextLine();
             }
-            sala.escolherPalavra(escolhedor, palavra);
+            sala.escolherPalavra(escolhedor.getId(), palavra);
             esconderTela();
 
             // 4. Uma volta deste while = uma jogada
             while (sala.getFase() == FaseSala.JOGO_EM_ANDAMENTO) {
-                String vez = sala.getVezDe().getNome();
+                Jogador vez = sala.getVezDe();
                 System.out.println();
                 System.out.println("Palavra: " + sala.getLinhas() + "  | Erros: " + sala.getErros());
-                System.out.print(vez + ", chute uma letra ou a palavra inteira: ");
+                System.out.print(vez.getNome() + ", chute uma letra ou a palavra inteira: ");
                 String chute = entrada.nextLine();
 
                 if (chute.isBlank()) {
@@ -48,9 +50,9 @@ public class PartidaTerminal {
                 try {
                     boolean acertou;
                     if (chute.length() == 1) {
-                        acertou = sala.chutarLetra(vez, chute.charAt(0));
+                        acertou = sala.chutarLetra(vez.getId(), chute.charAt(0));
                     } else {
-                        acertou = sala.chutarPalavra(vez, chute);
+                        acertou = sala.chutarPalavra(vez.getId(), chute);
                     }
                     System.out.println(acertou ? "Acertou!" : "Errou!");
                 } catch (IllegalArgumentException | IllegalStateException e) {
