@@ -1,6 +1,10 @@
-package com.levi.forca;
 
+package com.levi.forca;
 import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
+
+
 
 public class PartidaTerminal {
 
@@ -85,7 +89,21 @@ public class PartidaTerminal {
         System.out.println();
         System.out.println("=== FIM DE JOGO ===");
         mostrarRanking(sala);
-        System.out.println("Vencedor: " + sala.getRanking().get(0).getNome() + "!");
+            List<Jogador> ranking = sala.getRanking();
+        int maiorPontuacao = ranking.get(0).getPontos();
+
+        List<String> vencedores = new ArrayList<>();
+        for (Jogador j : ranking) {
+            if (j.getPontos() == maiorPontuacao) {
+                vencedores.add(j.getNome());
+            }
+        }
+
+        if (vencedores.size() == 1) {
+            System.out.println("Vencedor: " + vencedores.get(0) + "!");
+        } else {
+            System.out.println("Empate entre: " + String.join(", ", vencedores) + "!");
+        }
 
         entrada.close();
     }
