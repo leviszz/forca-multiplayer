@@ -55,6 +55,7 @@ public class PartidaTerminal {
             while (sala.getFase() == FaseSala.JOGO_EM_ANDAMENTO) {
                 Jogador vez = sala.getVezDe();
                 System.out.println();
+                desenharForca(sala.getErros());
                 System.out.println("Palavra: " + sala.getLinhas() + "  | Erros: " + sala.getErros());
                 System.out.print(vez.getNome() + ", chute uma letra ou a palavra inteira: ");
                 String chute = entrada.nextLine();
@@ -121,5 +122,74 @@ public class PartidaTerminal {
         for (int i = 0; i < 50; i++) {
             System.out.println();
         }
+    }
+
+            private static void desenharForca(int erros) {
+        String[] desenhos = {
+            """
+              +---+
+              |   |
+                  |
+                  |
+                  |
+                  |
+            =========
+            """,
+            """
+              +---+
+              |   |
+              O   |
+                  |
+                  |
+                  |
+            =========
+            """,
+            """
+              +---+
+              |   |
+              O   |
+              |   |
+                  |
+                  |
+            =========
+            """,
+            """
+              +---+
+              |   |
+              O   |
+             /|   |
+                  |
+                  |
+            =========
+            """,
+            """
+              +---+
+              |   |
+              O   |
+             /|\\  |
+                  |
+                  |
+            =========
+            """,
+            """
+              +---+
+              |   |
+              O   |
+             /|\\  |
+             /    |
+                  |
+            =========
+            """,
+            """
+              +---+
+              |   |
+              O   |
+             /|\\  |
+             / \\  |
+                  |
+            =========
+            """
+        };
+        System.out.print(desenhos[erros]);
     }
 }
