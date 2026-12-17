@@ -3,13 +3,25 @@ package com.levi.forca;
 import java.util.Scanner;
 
 public class PartidaTerminal {
+
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
         Sala sala = new Sala();
+        int quantidade = 0;
 
         // 1. Cadastro dos jogadores
-        System.out.print("Quantos jogadores? ");
-        int quantidade = Integer.parseInt(entrada.nextLine());
+        
+        while (quantidade < 2 || quantidade > 6){
+            System.out.print("Quantos jogadores? ");
+            try {
+                quantidade = Integer.parseInt(entrada.nextLine().trim());
+                if (quantidade < 2 || quantidade > 6) {
+                    System.out.println("Número inválido. Minimo 2 e máximo 6 jogadores.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Entrada inválida. Por favor, digite um número.");
+            }
+        }
         for (int i = 1; i <= quantidade; i++) {
             System.out.print("Nome do jogador " + i + ": ");
             String nome = entrada.nextLine();
