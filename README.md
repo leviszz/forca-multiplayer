@@ -1,3 +1,5 @@
+**Status:** ✅ v1.0 Terminal version complete · 🚧 v2.0 Online version (Spring Boot + WebSocket) in progress
+
 # Multiplayer Hangman 
 
 A multiplayer hangman game for **2 to 6 players**, written in **Java 25**. Players take turns guessing letters, score points, and compete across several rounds, with a final ranking at the end.

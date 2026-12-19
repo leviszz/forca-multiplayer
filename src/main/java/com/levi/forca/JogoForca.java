@@ -44,7 +44,7 @@ public class JogoForca {
     public boolean tentarLetra (char letra){
         letra = Character.toLowerCase(letra);
         if (letrasTentadas.contains(letra)) {
-            throw new IllegalArgumentException("A letra '" + letra + "' já foi tentada.");
+            throw new IllegalArgumentException("This letter has already been tried: " + letra);
         }
         letrasTentadas.add(letra);
         boolean acertou = false;

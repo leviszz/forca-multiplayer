@@ -20,10 +20,10 @@ public class Sala {
 
     public void escolherPalavra(String id, String palavra) {
         if (fase != FaseSala.ESCOLHENDO_PALAVRA) {
-            throw new IllegalStateException("Não é possível escolher a palavra nesta fase.");
+            throw new IllegalStateException("The word can't be chosen in this phase.");
         }
         if (!id.equals(escolhedor.getId())) {
-            throw new IllegalArgumentException("Apenas o escolhedor pode escolher a palavra.");
+            throw new IllegalArgumentException("Only the chooser can pick the word.");
         }
         jogo = new JogoForca(palavra);
         fase = FaseSala.JOGO_EM_ANDAMENTO;
@@ -33,10 +33,10 @@ public class Sala {
 
     public boolean chutarLetra(String id, char letra) {
         if (fase != FaseSala.JOGO_EM_ANDAMENTO) {
-            throw new IllegalStateException("Não é possível chutar letras nesta fase.");
+            throw new IllegalStateException("Letters can't be guessed in this phase.");
         }
         if (!id.equals(vezDe.getId())) {
-            throw new IllegalArgumentException("Não é a sua vez");
+            throw new IllegalArgumentException("It's not your turn.");
         }
         boolean acertou = jogo.tentarLetra(letra);
 
@@ -58,10 +58,10 @@ public class Sala {
 
     public boolean chutarPalavra(String id, String chute) {
         if (fase != FaseSala.JOGO_EM_ANDAMENTO) {
-            throw new IllegalStateException("Não é possível chutar a palavra nesta fase.");
+            throw new IllegalStateException("The word can't be guessed in this phase.");
         }
         if (!id.equals(vezDe.getId())) {
-            throw new IllegalArgumentException("Não é a sua vez");
+            throw new IllegalArgumentException("It's not your turn.");
         }
 
         boolean acertou = jogo.chutarPalavra(chute);
@@ -81,10 +81,10 @@ public class Sala {
 
     public void proximaRodada (String id) {
         if (fase != FaseSala.FIM_RODADA) {
-            throw new IllegalStateException("Não é possível iniciar a próxima rodada nesta fase.");
+            throw new IllegalStateException("The next round can't start in this phase.");
         }
         if (!id.equals(dono.getId())) {
-            throw new IllegalArgumentException("Apenas o dono da sala pode iniciar a próxima rodada.");
+            throw new IllegalArgumentException("Only the room owner can start the next round.");
         }
         rodadaAtual++;
         jogo = null;
@@ -111,14 +111,14 @@ public class Sala {
 
     public void adicionarJogador(String id, String nome) {
         if (jogadores.size() >= MAX_JOGADORES) {
-            throw new IllegalStateException("Sala cheia! Não é possível adicionar mais jogadores.");    
+            throw new IllegalStateException("The room is full! No more players can join.");    
         }
         if (fase != FaseSala.AGUARDANDO_JOGADORES) {
-            throw new IllegalStateException("Não é possível adicionar jogadores após o início do jogo.");
+            throw new IllegalStateException("Players can't join after the game has started.");
         }
 
         if (jogadorExiste(id)) {
-            throw new IllegalArgumentException("Você já está na sala.");
+            throw new IllegalArgumentException("You are already in the room.");
         }
 
         String nomeFinal = nome;
@@ -193,13 +193,13 @@ public class Sala {
 
     public void iniciarJogo(String id) {
         if (fase != FaseSala.AGUARDANDO_JOGADORES) {
-            throw new IllegalStateException("O jogo já foi iniciado.");
+            throw new IllegalStateException("The game has already started.");
         }
         if (jogadores.size() < MIN_JOGADORES) {
-            throw new IllegalStateException("É necessário pelo menos " + MIN_JOGADORES + " jogadores para iniciar o jogo.");
+            throw new IllegalStateException("Not enough players to start the game. Minimum: " + MIN_JOGADORES);
         }
         if (!id.equals(dono.getId())) {
-            throw new IllegalArgumentException("Apenas o dono da sala pode iniciar o jogo.");
+            throw new IllegalArgumentException("Only the room owner can start the game.");
         } 
 
         fase = FaseSala.ESCOLHENDO_PALAVRA;
